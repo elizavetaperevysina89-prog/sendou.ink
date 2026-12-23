@@ -52,4 +52,5 @@ export const JSON_COLUMNS: ReadonlySet<string> = new Set([
 	"UserAvatarAccessory.placement",
 	"UserBroadcastSetup.obsAudio",
 	"UserWidget.widget",
+	"WeaponMetaStats.tierDistribution",
 ]);

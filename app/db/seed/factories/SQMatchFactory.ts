@@ -1,5 +1,8 @@
 import { db } from "~/db/sql";
-import { CANCELED_MATCH_SEASON } from "~/features/mmr/mmr-constants";
+import {
+	CANCELED_MATCH_SEASON,
+	type TierName,
+} from "~/features/mmr/mmr-constants";
 import { SENDOUQ_BEST_OF } from "~/features/sendouq/q-constants";
 import * as SQMatchRepository from "~/features/sendouq-match/SQMatchRepository.server";
 import { dateToDatabaseTimestamp } from "~/utils/dates";
@@ -23,6 +26,8 @@ type InsertArgs = Omit<
 	bravoUserIds: number[];
 	/** Were the two groups made in the matchmaking UI, rather than by inviting? */
 	isMatchmade?: boolean;
+	/** Tier both groups and their members hold as the match starts; defaults to GOLD. */
+	groupTier?: { name: TierName; isPlus: boolean };
 };
 
 type Group = Awaited<ReturnType<typeof SQGroupFactory.create>>;
@@ -65,6 +70,7 @@ export const { create } = defineFactory({
 		alphaUserIds,
 		bravoUserIds,
 		isMatchmade,
+		groupTier = SEEDED_TIER,
 		...args
 	}: InsertArgs) => {
 		const alphaGroup = await SQGroupFactory.create(
@@ -84,13 +90,13 @@ export const { create } = defineFactory({
 				groups: [
 					{
 						id: alphaGroup.id,
-						tier: SEEDED_TIER,
-						members: memberTiers(alphaUserIds),
+						tier: groupTier,
+						members: memberTiers(alphaUserIds, groupTier),
 					},
 					{
 						id: bravoGroup.id,
-						tier: SEEDED_TIER,
-						members: memberTiers(bravoUserIds),
+						tier: groupTier,
+						members: memberTiers(bravoUserIds, groupTier),
 					},
 				],
 			},
@@ -147,8 +153,11 @@ export const { create } = defineFactory({
 	},
 });
 
-function memberTiers(userIds: number[]) {
-	return userIds.map((userId) => ({ userId, tier: SEEDED_TIER }));
+function memberTiers(
+	userIds: number[],
+	tier: { name: TierName; isPlus: boolean },
+) {
+	return userIds.map((userId) => ({ userId, tier }));
 }
 
 /** Concluding stamps skill rows *now*; backdating spreads the season progression chart over days. */

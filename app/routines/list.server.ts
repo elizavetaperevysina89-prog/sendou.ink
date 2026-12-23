@@ -2,6 +2,7 @@ import { CloseExpiredChatRoomsRoutine } from "./closeExpiredChatRooms";
 import { CloseExpiredCommissionsRoutine } from "./closeExpiredCommissions";
 import { CloseExpiredContinueVotesRoutine } from "./closeExpiredContinueVotes";
 import { ComputeLutiDivsRoutine } from "./computeLutiDivs";
+import { ComputeWeaponMetaStatsRoutine } from "./computeWeaponMetaStats";
 import { DeleteExpiredAvatarAccessoriesRoutine } from "./deleteExpiredAvatarAccessories";
 import { DeleteObsoleteMatchVodsRoutine } from "./deleteObsoleteMatchVods";
 import { DeleteOldAvailabilityRoutine } from "./deleteOldAvailability";
@@ -77,6 +78,7 @@ export const daily = [
 	DeleteOrphanArtTagsRoutine,
 	DeleteExpiredAvatarAccessoriesRoutine,
 	ComputeLutiDivsRoutine,
+	ComputeWeaponMetaStatsRoutine,
 	OptimizeDatabaseRoutine,
 	SyncDiscordLinkedRolesRoutine,
 ];

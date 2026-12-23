@@ -174,6 +174,10 @@ test.describe("Public API", () => {
 			`/api/org/${organization.id}`,
 			`/api/sendouq/active-match/${alpha[0].id}`,
 			`/api/sendouq/match/${sqMatch.id}`,
+			"/api/weapon-meta/overview",
+			"/api/weapon-meta/40",
+			"/api/weapon-meta/trends?weaponId=40",
+			"/api/weapon-meta/comparison?weapons=40,41",
 		];
 		for (const apiPath of paths) {
 			const response = await getApi(page, token, apiPath);
@@ -188,10 +192,47 @@ test.describe("Public API", () => {
 			);
 
 			expect(
-				paths.some((apiPath) => pattern.test(apiPath)),
+				paths.some((apiPath) => pattern.test(apiPath.split("?")[0])),
 				`${endpoint} is documented but not requested here`,
 			).toBe(true);
 		}
+	});
+
+	test("weapon meta endpoints require a read token and validate queries", async ({
+		page,
+		factories,
+	}) => {
+		const token = await readToken(factories, ADMIN_ID);
+		await impersonate(page, ADMIN_ID);
+
+		const missingToken = await page.request.fetch("/api/weapon-meta/overview");
+		expect(missingToken.status()).toBe(401);
+
+		for (const apiPath of [
+			"/api/weapon-meta/overview",
+			"/api/weapon-meta/40",
+			"/api/weapon-meta/trends?weaponId=40",
+			"/api/weapon-meta/comparison?weapons=40,41",
+			"/api/weapon-meta/overview?mode=TC&timeframe=week&format=3v3&skill=GOLD&sort=name",
+		]) {
+			const response = await getApi(page, token, apiPath);
+			expect(response.status(), apiPath).toBe(200);
+		}
+
+		for (const apiPath of [
+			"/api/weapon-meta/overview?mode=TW",
+			"/api/weapon-meta/overview?sort=popularity",
+			"/api/weapon-meta/trends",
+			"/api/weapon-meta/comparison?weapons=40",
+			"/api/weapon-meta/comparison?weapons=40,40",
+			"/api/weapon-meta/comparison?weapons=40,99999",
+		]) {
+			const response = await getApi(page, token, apiPath);
+			expect(response.status(), apiPath).toBe(400);
+		}
+
+		const unknownWeapon = await getApi(page, token, "/api/weapon-meta/99999");
+		expect(unknownWeapon.status()).toBe(404);
 	});
 
 	test("hides private team fields from a read token that does not organize the tournament", async ({

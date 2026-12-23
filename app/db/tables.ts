@@ -114,6 +114,13 @@ import type {
 	VoiceNetworkQualityState,
 	VoicePlatform,
 } from "~/features/voice/voice-constants";
+import type {
+	TierDistribution,
+	WeaponMetaFormat,
+	WeaponMetaMode,
+	WeaponMetaSkill,
+	WeaponMetaTimeframe,
+} from "~/features/weapon-meta/weapon-meta-types";
 import type { UnifiedLanguageCode } from "~/modules/i18n/config";
 import type {
 	Ability,
@@ -2072,6 +2079,25 @@ interface TeamEventMember {
 	userId: number;
 }
 
+/** Daily weapon meta snapshot, one row per weapon in one slice (timeframe x mode x format x skill). */
+interface WeaponMetaStats {
+	id: GeneratedAlways<number>;
+	/** UTC day start (unix seconds) of the day the snapshot was computed */
+	snapshotAt: number;
+	weaponId: MainWeaponId;
+	mode: WeaponMetaMode;
+	timeframe: WeaponMetaTimeframe;
+	format: WeaponMetaFormat;
+	skill: WeaponMetaSkill;
+	pickRate: number;
+	winRate: number;
+	averagePlacement: number | null;
+	sampleSize: number;
+	tierDistribution: JSONColumnType<TierDistribution>;
+	buildCount: number;
+	createdAt: Generated<number>;
+}
+
 export type Tables = { [P in keyof DB]: Selectable<DB[P]> };
 export type TablesInsertable = { [P in keyof DB]: Insertable<DB[P]> };
 
@@ -2261,4 +2287,5 @@ export interface DB {
 	TeamEventMember: TeamEventMember;
 	UserDiscordToken: UserDiscordToken;
 	UserCalendarFeed: UserCalendarFeed;
+	WeaponMetaStats: WeaponMetaStats;
 }

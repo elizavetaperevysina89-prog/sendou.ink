@@ -16,6 +16,7 @@ import { seedMisc } from "./dev/misc";
 import { seedOrganizations } from "./dev/organizations";
 import { seedPlus } from "./dev/plus";
 import { seedScrimsAndLFG } from "./dev/scrims-lfg";
+import { seedWeaponMetaStats } from "./dev/seedWeaponMetaStats";
 import { seedSendouQ } from "./dev/sendouq";
 import { seedTeams } from "./dev/teams";
 import { seedTestTournament, seedTournaments } from "./dev/tournaments";
@@ -46,6 +47,7 @@ export async function seed() {
 	const sendouq = await runModule(() => seedSendouQ(users, teams));
 	await runModule(() => seedPlus(users));
 	await runModule(() => seedBuilds(users));
+	await runModule(() => seedWeaponMetaStats());
 	await runModule(() => seedMapNotes(users));
 	const scrims = await runModule(() => seedScrimsAndLFG(users, teams));
 	await runModule(() => seedLobbies(users));

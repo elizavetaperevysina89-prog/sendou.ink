@@ -648,6 +648,22 @@ export default [
 				"/tournament/:id/teams/:teamId/update-member-ign",
 				"features/api-public/routes/tournament.$id.teams.$teamId.update-member-ign.ts",
 			),
+			route(
+				"/weapon-meta/overview",
+				"features/api-public/routes/weapon-meta.overview.ts",
+			),
+			route(
+				"/weapon-meta/trends",
+				"features/api-public/routes/weapon-meta.trends.ts",
+			),
+			route(
+				"/weapon-meta/comparison",
+				"features/api-public/routes/weapon-meta.comparison.ts",
+			),
+			route(
+				"/weapon-meta/:weaponId",
+				"features/api-public/routes/weapon-meta.$weaponId.ts",
+			),
 		]),
 	]),
 

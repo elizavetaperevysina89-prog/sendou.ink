@@ -30,6 +30,7 @@ const NOT_FOREIGN_KEYS: Record<string, string> = {
 		"mirror of Build.ownerId, deleted along with its build",
 	"TournamentMatchStationNotification.stationId":
 		"the station the teams were told stays known after it's deleted",
+	"WeaponMetaStats.weaponId": "game data",
 };
 
 /** Tables the app (practically) never deletes from, so a foreign key to them needs no index for the delete's lookup. */

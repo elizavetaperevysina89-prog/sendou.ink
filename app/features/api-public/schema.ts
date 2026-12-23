@@ -1,6 +1,10 @@
 import type { Pronouns } from "~/db/tables-json";
 import type { TierName } from "~/features/mmr/mmr-constants";
 import type { BracketData } from "~/features/tournament-bracket/core/engine/types";
+import type {
+	WeaponMetaStat,
+	WeaponMetaTrendPoint,
+} from "~/features/weapon-meta/weapon-meta-types";
 
 /** GET /api/user/{userId|discordId|customUrl} */
 
@@ -532,4 +536,37 @@ export interface TournamentTeamMemberBody {
 export interface TournamentUpdateMemberIgnBody {
 	userId: number;
 	inGameName: string;
+}
+
+/** GET /api/weapon-meta/overview */
+
+export interface GetWeaponMetaOverviewResponse {
+	snapshotAt: number | null;
+	weapons: WeaponMetaStat[];
+}
+
+/** GET /api/weapon-meta/{weaponId} */
+
+export interface GetWeaponMetaDetailResponse {
+	weaponId: number;
+	snapshotAt: number | null;
+	stat: (WeaponMetaStat & { belowThreshold: boolean }) | null;
+}
+
+/** GET /api/weapon-meta/trends */
+
+export interface GetWeaponMetaTrendsResponse {
+	weaponId: number;
+	points: WeaponMetaTrendPoint[];
+}
+
+/** GET /api/weapon-meta/comparison */
+
+export interface GetWeaponMetaComparisonResponse {
+	snapshotAt: number | null;
+	weapons: Array<{
+		weaponId: number;
+		stat: (WeaponMetaStat & { belowThreshold: boolean }) | null;
+		trend: WeaponMetaTrendPoint[];
+	}>;
 }
