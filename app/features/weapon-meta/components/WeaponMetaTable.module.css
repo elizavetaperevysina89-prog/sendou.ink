@@ -1,0 +1,12 @@
+.weaponLink {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s-2);
+	color: var(--color-text);
+	font-weight: var(--weight-semi);
+}
+
+.numeric {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}

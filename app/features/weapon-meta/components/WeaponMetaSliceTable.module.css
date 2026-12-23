@@ -1,0 +1,23 @@
+.lowSample {
+	margin-inline-start: var(--s-1);
+	padding: 0 var(--s-1);
+	border-radius: var(--radius-field);
+	background-color: var(--color-warning-low);
+	color: var(--color-fg-warning);
+	font-size: var(--font-2xs);
+	font-weight: var(--weight-semi);
+	white-space: nowrap;
+}
+
+.sliceLabel {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s-1-5);
+	font-weight: var(--weight-semi);
+	white-space: nowrap;
+}
+
+.numeric {
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}

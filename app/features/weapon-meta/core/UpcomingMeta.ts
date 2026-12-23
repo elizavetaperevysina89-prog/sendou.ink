@@ -38,7 +38,7 @@ export interface UpcomingMetaTournament {
 }
 
 /** One weapon's predicted stats for an upcoming tournament. */
-export interface UpcomingMetaWeapon {
+interface UpcomingMetaWeapon {
 	weaponId: MainWeaponId;
 	pickRate: number;
 	winRate: number;

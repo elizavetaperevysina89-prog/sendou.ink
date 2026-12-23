@@ -110,8 +110,9 @@ export function LineChart({
 			: MARGIN.top;
 	const marginBottom = sparkline ? SPARKLINE_MARGIN : MARGIN.bottom;
 	const innerHeight = height - marginTop - marginBottom;
-	const yRange = maxY - minY || 1;
-	const yPercent = (value: number) => (1 - (value - minY) / yRange) * 100;
+	const yRange = maxY - minY;
+	const yPercent = (value: number) =>
+		yRange === 0 ? 50 : (1 - (value - minY) / yRange) * 100;
 
 	const yTicks = niceTicks({
 		min: minY,
@@ -124,8 +125,9 @@ export function LineChart({
 	);
 	const plotInset = sparkline ? SPARKLINE_MARGIN : MARGIN.inline;
 	const innerWidth = width - plotInset * 2;
-	const xRange = maxX - minX || 1;
-	const xPercent = (value: number) => ((value - minX) / xRange) * 100;
+	const xRange = maxX - minX;
+	const xPercent = (value: number) =>
+		xRange === 0 ? 50 : ((value - minX) / xRange) * 100;
 	const isFarEnoughFromEdges = (value: number) =>
 		(xPercent(value) / 100) * innerWidth >= X_LABEL_MIN_GAP_FROM_EDGE &&
 		((100 - xPercent(value)) / 100) * innerWidth >= X_LABEL_MIN_GAP_FROM_EDGE;
@@ -313,6 +315,19 @@ export function LineChart({
 							r={5}
 						/>
 					))}
+					{series.flatMap((s, seriesIndex) =>
+						s.points.length === 1
+							? [
+									<circle
+										key={`single-point-${seriesIndex}`}
+										className={clsx(styles.dot, seriesColorClass(seriesIndex))}
+										cx={`${xPercent(s.points[0].x)}%`}
+										cy={`${yPercent(s.points[0].y)}%`}
+										r={4.5}
+									/>,
+								]
+							: [],
+					)}
 					{peak ? (
 						<circle
 							className={clsx(styles.dot, seriesColorClass(0))}

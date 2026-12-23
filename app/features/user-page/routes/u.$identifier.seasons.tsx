@@ -37,6 +37,7 @@ import {
 	userSeasonsPage,
 	userSeasonsStatsPage,
 } from "~/features/user-page/user-page-urls";
+import { SeasonWeaponMetaMatchCard } from "~/features/weapon-meta/components/SeasonWeaponMetaMatchCard";
 import { useFormatDistanceToNow } from "~/hooks/intl/useFormatDistanceToNow";
 import { useHasRole } from "~/modules/permissions/hooks";
 import { useSearchParamsTyped } from "~/modules/search-params/hooks";
@@ -62,7 +63,7 @@ import styles from "./u.$identifier.seasons.module.css";
 export { loader };
 
 export const handle: SendouRouteHandle = {
-	i18n: ["user", "calendar"],
+	i18n: ["user", "calendar", "weapon-meta"],
 };
 
 export const shouldRevalidate = userSeasonsSearchParams.shouldRevalidate;
@@ -128,6 +129,9 @@ export default function UserSeasonsPage() {
 							peek={data.statsPeek}
 						/>
 					</div>
+					{data.weaponMetaMatch ? (
+						<SeasonWeaponMetaMatchCard match={data.weaponMetaMatch} />
+					) : null}
 					<Outlet />
 				</>
 			) : (

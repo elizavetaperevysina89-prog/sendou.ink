@@ -7,9 +7,19 @@ import { getUser } from "~/features/auth/core/user.server";
 import { DAYS_SHOWN_AT_A_TIME } from "~/features/calendar/calendar-constants";
 import { calendarFiltersSearchParamsSchema } from "~/features/calendar/calendar-schemas";
 import { calendarSearchParams } from "~/features/calendar/calendar-search-params";
+import type { TournamentTierNumber } from "~/features/tournament/core/tiering";
+import { getTentativeTier } from "~/features/tournament-organization/core/tentativeTiers.server";
+import { buildUpcomingMeta } from "~/features/weapon-meta/core/UpcomingMeta";
+import { findFormatMetaSlices } from "~/features/weapon-meta/core/WeaponMetaCache.server";
+import * as WeaponMetaRepository from "~/features/weapon-meta/WeaponMetaRepository.server";
+import { UPCOMING_META_HORIZON_DAYS } from "~/features/weapon-meta/weapon-meta-constants";
+import { dateToDatabaseTimestamp } from "~/utils/dates";
 import type { SerializeFrom } from "~/utils/remix";
+import { tournamentPage } from "~/utils/urls";
 import * as CalendarRepository from "../CalendarRepository.server";
 import * as CalendarEvent from "../core/CalendarEvent";
+
+const SECONDS_PER_DAY = 86_400;
 
 export type CalendarLoaderData = SerializeFrom<typeof loader>;
 
@@ -58,8 +68,41 @@ export const loader = async (args: LoaderFunctionArgs) => {
 		dateViewed,
 		filters,
 		canSaveAsDefault,
+		upcomingWeaponMeta: await upcomingWeaponMeta(),
 	};
 };
+
+async function upcomingWeaponMeta() {
+	const now = dateToDatabaseTimestamp(new Date());
+	const tournaments = await WeaponMetaRepository.findUpcomingTournaments({
+		from: now,
+		to: now + UPCOMING_META_HORIZON_DAYS * SECONDS_PER_DAY,
+	});
+	const metaSlices = await findFormatMetaSlices();
+	const upcoming = buildUpcomingMeta({
+		now,
+		tournaments: tournaments.map((row) => ({
+			tournamentId: row.id,
+			name: row.name,
+			startsAt: row.startsAt,
+			tier: row.tier,
+			tentativeTier:
+				row.tier === null && row.organizationId !== null
+					? (getTentativeTier(
+							row.organizationId,
+							row.name,
+						) as TournamentTierNumber | null)
+					: null,
+			teamSize: row.settings.minMembersPerTeam,
+		})),
+		metaSlices,
+	});
+
+	return upcoming.map((entry) => ({
+		...entry,
+		url: tournamentPage(entry.tournamentId),
+	}));
+}
 
 function resolveFilters(
 	request: Request,

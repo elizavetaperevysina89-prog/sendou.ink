@@ -395,6 +395,9 @@ export async function aggregateTournamentPicks(
 		.execute();
 }
 
+/** Inserts already serialized snapshot rows, optionally inside a transaction.
+ * @internal
+ */
 export async function insertRows(
 	rows: Array<WeaponMetaSnapshotRow & { snapshotAt: number }>,
 	trx?: Transaction<DB>,

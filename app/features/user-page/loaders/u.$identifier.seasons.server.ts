@@ -12,6 +12,9 @@ import * as ReportedWeaponRepository from "~/features/sendouq-match/ReportedWeap
 import * as SQMatchRepository from "~/features/sendouq-match/SQMatchRepository.server";
 import { getViewerTimezone } from "~/features/timezone/timezone-context.server";
 import { userPageUserId } from "~/features/user-page/user-page-context.server";
+import { computeProfileMetaMatch } from "~/features/weapon-meta/core/ProfileMetaMatch";
+import { findFormatMetaSlices } from "~/features/weapon-meta/core/WeaponMetaCache.server";
+import type { MainWeaponId } from "~/modules/in-game-lists/types";
 import type { SerializeFrom } from "~/utils/remix";
 import { userSeasonsSearchParams } from "../user-page-search-params";
 
@@ -46,6 +49,10 @@ export const loader = async ({ url }: LoaderFunctionArgs) => {
 			};
 		}),
 	);
+	const { reportedWeapons, ...statsPeekData } = await statsPeek({
+		season,
+		userId,
+	});
 
 	return {
 		season,
@@ -59,7 +66,8 @@ export const loader = async ({ url }: LoaderFunctionArgs) => {
 			userId,
 			timeZone: getViewerTimezone() ?? "UTC",
 		}),
-		statsPeek: await statsPeek({ season, userId }),
+		statsPeek: statsPeekData,
+		weaponMetaMatch: await weaponMetaMatch(reportedWeapons),
 		teamEntry: await teamEntry({ season, userId }),
 		canceled:
 			isStaff && staffDialog === "canceled-matches"
@@ -104,7 +112,23 @@ async function statsPeek(args: { season: number; userId: number }) {
 					setsCount: topMate.setWins + topMate.setLosses,
 				}
 			: null,
+		reportedWeapons: weapons,
 	};
+}
+
+async function weaponMetaMatch(
+	playerWeapons: Array<{ weaponSplId: MainWeaponId; count: number }>,
+) {
+	if (playerWeapons.length === 0) return null;
+
+	const slices = await findFormatMetaSlices();
+	return computeProfileMetaMatch({
+		playerWeapons,
+		metaRows: slices.filter(
+			(row) =>
+				row.mode === "ALL" && row.format === "4v4" && row.skill === "ALL",
+		),
+	});
 }
 
 /** The user's highest roster on the season's "all rosters" team leaderboard */

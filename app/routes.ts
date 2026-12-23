@@ -433,6 +433,12 @@ export default [
 
 	route("/leaderboards", "features/leaderboards/routes/leaderboards.tsx"),
 
+	route("/weapon-meta", "features/weapon-meta/routes/weapon-meta.tsx"),
+	route(
+		"/weapon-meta/:weaponId",
+		"features/weapon-meta/routes/weapon-meta.$weaponId.tsx",
+	),
+
 	route("/links", "features/links/routes/links.tsx"),
 
 	...prefix("/art", [

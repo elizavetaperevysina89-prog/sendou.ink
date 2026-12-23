@@ -30,6 +30,7 @@ import tournament from "../../../locales/en/tournament.json";
 import trophies from "../../../locales/en/trophies.json";
 import user from "../../../locales/en/user.json";
 import vods from "../../../locales/en/vods.json";
+import weaponMeta from "../../../locales/en/weapon-meta.json";
 import weapons from "../../../locales/en/weapons.json";
 import welcomeEn from "../../../locales/en/welcome.json";
 import {
@@ -71,6 +72,7 @@ const english = {
 	trophies,
 	user,
 	vods,
+	"weapon-meta": weaponMeta,
 	weapons,
 	welcome: welcomeEn,
 };

@@ -1,0 +1,21 @@
+.filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s-4);
+	align-items: end;
+}
+
+.modes {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-1);
+}
+
+.modesLabel {
+	font-size: var(--font-xs);
+	font-weight: var(--weight-semi);
+}
+
+.select {
+	min-width: 9rem;
+}

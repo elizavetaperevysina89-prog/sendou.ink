@@ -126,6 +126,9 @@ export async function loadFactories(parallelIndex: number) {
 		UserFactory: await import("~/db/seed/factories/UserFactory"),
 		UserReportFactory: await import("~/db/seed/factories/UserReportFactory"),
 		VodFactory: await import("~/db/seed/factories/VodFactory"),
+		WeaponMetaStatsFactory: await import(
+			"~/db/seed/factories/WeaponMetaStatsFactory"
+		),
 		XRankPlacementFactory: await import(
 			"~/db/seed/factories/XRankPlacementFactory"
 		),

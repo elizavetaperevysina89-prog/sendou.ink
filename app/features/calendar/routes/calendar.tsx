@@ -39,6 +39,7 @@ import { CALENDAR_PAGE, LAN_MAP_PAGE, navIconUrl } from "~/utils/urls";
 import { action } from "../actions/calendar";
 import { FiltersBar } from "../components/FiltersBar";
 import { TournamentCard } from "../components/TournamentCard";
+import { UpcomingMetaPanel } from "../components/UpcomingMetaPanel";
 import * as CalendarWeek from "../core/CalendarWeek";
 import { type CalendarLoaderData, loader } from "../loaders/calendar.server";
 import styles from "./calendar.module.css";
@@ -57,7 +58,7 @@ export const meta: MetaFunction = (args) => {
 };
 
 export const handle: SendouRouteHandle = {
-	i18n: ["calendar", "front"],
+	i18n: ["calendar", "front", "weapon-meta"],
 	breadcrumb: () => ({
 		imgPath: navIconUrl("calendar"),
 		href: CALENDAR_PAGE,
@@ -122,6 +123,11 @@ export default function CalendarPage() {
 			<div className={styles.columnsWidthContainer}>
 				<FiltersBar />
 			</div>
+			{data.upcomingWeaponMeta.length > 0 ? (
+				<div className={styles.columnsWidthContainer}>
+					<UpcomingMetaPanel entries={data.upcomingWeaponMeta} />
+				</div>
+			) : null}
 			<div
 				key={`${shown[0].year}-${shown[0].month}-${shown[0].day}`}
 				ref={setUpColumnsContainer}

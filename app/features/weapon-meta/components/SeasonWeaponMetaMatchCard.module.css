@@ -1,0 +1,50 @@
+.section {
+	container-type: inline-size;
+}
+
+.content {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-3);
+}
+
+.matchPercentage {
+	font-size: var(--font-lg);
+	font-weight: var(--weight-bold);
+	color: var(--color-fg-accent);
+}
+
+.weapons {
+	display: flex;
+	flex-direction: column;
+	gap: var(--s-2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.weapon {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: var(--s-2);
+}
+
+.weaponLink {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s-2);
+	min-width: 0;
+	color: var(--color-text);
+	font-weight: var(--weight-semi);
+}
+
+.stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s-2);
+	font-size: var(--font-xs);
+	color: var(--color-text-high);
+	font-variant-numeric: tabular-nums;
+}

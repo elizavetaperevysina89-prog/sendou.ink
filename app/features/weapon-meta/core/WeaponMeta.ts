@@ -23,14 +23,20 @@ import {
  * rows into the canonical weapon rows a snapshot stores.
  */
 
-/** Share of all picks in a slice the weapon took, 0 for an empty slice. */
+/**
+ * Share of all picks in a slice the weapon took, 0 for an empty slice.
+ * @internal
+ */
 export function pickRate(picks: number, totalPicks: number): number {
 	if (totalPicks <= 0) return 0;
 
 	return picks / totalPicks;
 }
 
-/** Share of the weapon's counted maps its reporting players won, 0 when it has no picks. */
+/**
+ * Share of the weapon's counted maps its reporting players won, 0 when it has no picks.
+ * @internal
+ */
 export function winRate(wins: number, picks: number): number {
 	if (picks <= 0) return 0;
 

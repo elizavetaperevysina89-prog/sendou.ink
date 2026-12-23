@@ -7,7 +7,7 @@ import { canonicalWeaponSplId } from "~/modules/in-game-lists/weapon-ids";
  */
 
 /** One of the player's weapons in the season preferences comparison. */
-export interface ProfileMetaMatchWeapon {
+interface ProfileMetaMatchWeapon {
 	weaponId: MainWeaponId;
 	usageShare: number;
 	pickRate: number;

@@ -17,7 +17,10 @@ export function capTrendSeries<TSeries>(series: readonly TSeries[]): TSeries[] {
 	return series.slice(0, MAX_TREND_SERIES);
 }
 
-/** Whether a series has exactly one point and therefore needs a visible dot instead of a line. */
+/**
+ * Whether a series has exactly one point and therefore needs a visible dot instead of a line.
+ * @internal
+ */
 export function isSinglePointSeries(points: readonly unknown[]): boolean {
 	return points.length === 1;
 }

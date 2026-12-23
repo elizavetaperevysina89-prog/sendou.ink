@@ -10,7 +10,7 @@ type InsertArgs = Parameters<
 };
 
 /** `userId` is whose weapon it was. `mapIndex` identifies the row so it is not defaulted. */
-export const { create, createMany } = defineFactory({
+export const { create } = defineFactory({
 	defaults: () => ({
 		weaponSplId: SplatoonFaker.mainWeapon(),
 	}),

@@ -21,6 +21,7 @@ import {
 	TournamentHeader,
 	TournamentHeaderActions,
 } from "../components/TournamentHeader";
+import { TournamentWeaponMetaCard } from "../components/TournamentWeaponMetaCard";
 import * as TrophyMacro from "../core/TrophyMacro";
 import { loader } from "../loaders/to.$id.info.server";
 import type { TournamentLoaderData } from "../loaders/to.$id.server";
@@ -52,7 +53,7 @@ export const meta: MetaFunction<typeof loader> = (args) => {
 const DESCRIPTION_OVERRIDES = { trophy: { component: TrophyMacroTrophy } };
 
 export const handle: SendouRouteHandle = {
-	i18n: ["tournament"],
+	i18n: ["tournament", "weapon-meta"],
 };
 
 export default function TournamentInfoPage() {
@@ -78,6 +79,9 @@ export default function TournamentInfoPage() {
 				<MarkdownSection overrides={DESCRIPTION_OVERRIDES}>
 					{TrophyMacro.asBlocks(data.description)}
 				</MarkdownSection>
+			) : null}
+			{data.weaponMeta.length > 0 ? (
+				<TournamentWeaponMetaCard weapons={data.weaponMeta} />
 			) : null}
 		</div>
 	);

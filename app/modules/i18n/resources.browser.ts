@@ -27,6 +27,7 @@ import tierListMaker from "../../../locales/en/tier-list-maker.json";
 import tournament from "../../../locales/en/tournament.json";
 import user from "../../../locales/en/user.json";
 import vods from "../../../locales/en/vods.json";
+import weaponMeta from "../../../locales/en/weapon-meta.json";
 import weapons from "../../../locales/en/weapons.json";
 import welcome from "../../../locales/en/welcome.json";
 
@@ -61,6 +62,7 @@ export const resources = {
 		tournament,
 		user,
 		vods,
+		"weapon-meta": weaponMeta,
 		weapons,
 		welcome,
 	},

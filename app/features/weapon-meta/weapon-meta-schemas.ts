@@ -1,15 +1,21 @@
 import * as v from "valibot";
-import { rankedModesShort } from "~/modules/in-game-lists/modes";
 import { preprocess, weaponSplId } from "~/utils/schema";
 import {
 	WEAPON_META_FORMATS,
+	WEAPON_META_MODES,
 	WEAPON_META_OVERVIEW_SORTS,
 	WEAPON_META_SKILLS,
 	WEAPON_META_TIMEFRAMES,
 } from "./weapon-meta-constants";
 
 const sliceEntries = {
-	mode: v.optional(v.picklist(rankedModesShort), "SZ"),
+	mode: v.optional(
+		v.pipe(
+			v.picklist(WEAPON_META_MODES),
+			v.check((mode) => mode !== "ALL"),
+		),
+		"SZ",
+	),
 	timeframe: v.optional(v.picklist(WEAPON_META_TIMEFRAMES), "season"),
 	format: v.optional(v.picklist(WEAPON_META_FORMATS), "4v4"),
 	skill: v.optional(v.picklist(WEAPON_META_SKILLS), "ALL"),

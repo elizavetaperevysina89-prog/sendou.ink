@@ -25,6 +25,7 @@ const ALL_NAMESPACES = [
 	"team",
 	"tier-list-maker",
 	"vods",
+	"weapon-meta",
 	"art",
 	"q",
 	"lfg",

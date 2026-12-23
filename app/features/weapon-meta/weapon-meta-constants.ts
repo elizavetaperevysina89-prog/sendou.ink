@@ -26,6 +26,7 @@ export const WEAPON_META_FORMATS: readonly WeaponMetaFormat[] = [
 	"2v2",
 ];
 
+/** All modes a snapshot row can have: the ranked modes plus the `ALL` aggregate. */
 export const WEAPON_META_MODES: readonly WeaponMetaMode[] = [
 	...rankedModesShort,
 	"ALL",
