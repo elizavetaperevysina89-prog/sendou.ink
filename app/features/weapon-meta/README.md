@@ -1,36 +1,36 @@
-# Weapon meta
+# Мета оружия
 
-The weapon meta feature aggregates weapon reports from SendouQ group matches and finalized tournament matches into daily snapshots, then serves them through cached reads, a public API, two pages and three integrations on existing pages.
+Функция мета оружия агрегирует отчёты об оружии из групповых матчей SendouQ и завершённых турнирных матчей в ежедневные снимки, а затем предоставляет их через кэшируемые чтения, публичный API, две страницы и три интеграции на существующих страницах.
 
-## Data sources
+## Источники данных
 
-- **SendouQ**: `ReportedWeapon` rows on confirmed `GroupMatch` maps with a winner, excluding scanner-ingested reports and lobbies. A player's skill bucket comes from their group's `Group.tierName` (the plus flag is ignored). SendouQ is always 4v4.
-- **Tournaments**: `ReportedWeapon` rows joined to `TournamentMatchGameResult` and its participants, only for finalized, non-test tournaments and maps with a winner. Tournament tiers map to skill buckets (`X`→`LEVIATHAN`, `S+`→`DIAMOND`, `S`→`PLATINUM`, `A+`/`A`→`GOLD`, `B+`→`SILVER`, `B`→`BRONZE`, `C+`/`C`→`IRON`), and the format comes from the tournament's team size (`4`→4v4, `3`→3v3, `2`→2v2).
-- **Builds**: `BuildRepository.countAllPublicByWeaponId()` supplies `buildCount` per canonical weapon. Builds never affect pick rate, win rate, placement or sample size.
+- **SendouQ**: строки `ReportedWeapon` на подтверждённых картах `GroupMatch` с победителем, исключая отчёты, полученные сканером, и лобби. Навыковый уровень игрока берётся из `Group.tierName` его группы (флаг plus игнорируется). SendouQ всегда 4v4.
+- **Турниры**: строки `ReportedWeapon`, соединённые с `TournamentMatchGameResult` и его участниками, только для завершённых, не тестовых турниров и карт с победителем. Турнирные ранги сопоставляются с навыковыми уровнями (`X`→`LEVIATHAN`, `S+`→`DIAMOND`, `S`→`PLATINUM`, `A+`/`A`→`GOLD`, `B+`→`SILVER`, `B`→`BRONZE`, `C+`/`C`→`IRON`), а формат определяется размером команды турнира (`4`→4v4, `3`→3v3, `2`→2v2).
+- **Сборки**: `BuildRepository.countAllPublicByWeaponId()` предоставляет `buildCount` для каждого канонического оружия. Сборки никогда не влияют на частоту выбора, частоту побед, место или размер выборки.
 
-## Snapshot rows
+## Строки снимков
 
-`WeaponMetaStats` holds one row per snapshot day × weapon × mode × timeframe × format × skill bucket. Modes are the four ranked modes plus an `ALL` aggregate pooling them, timeframes are `week`, `month` and `season`, and skill buckets are `ALL` plus the SendouQ tiers.
+`WeaponMetaStats` содержит одну строку на день снимка × оружие × режим × временной интервал × формат × навыковый уровень. Режимы — это четыре рейтинговых режима плюс агрегат `ALL`, объединяющий их; временные интервалы — `week`, `month` и `season`, а навыковые уровни — `ALL` плюс уровни SendouQ.
 
-- `pickRate` is the weapon's picks divided by all picks in the same slice; `winRate` is wins divided by picks.
-- `averagePlacement` is the mean of tournament placements divided by participant count, `null` when the slice has no tournament placements.
-- `tierDistribution` counts picks per SendouQ tier; untiered picks count in `ALL` but not in any tier key.
-- Slices with `sampleSize` below 30 are kept (detail pages show them with a low-sample marker) but excluded from rankings, trends, comparison and integrations.
+- `pickRate` — количество выборов оружия, делённое на все выборы в том же срезе; `winRate` — победы, делённые на выборы.
+- `averagePlacement` — среднее турнирных мест, делённое на количество участников, `null`, когда в срезе нет турнирных мест.
+- `tierDistribution` подсчитывает выборы по каждому уровню SendouQ; выборы без уровня учитываются в `ALL`, но не в ключах отдельных уровней.
+- Срезы с `sampleSize` ниже 30 сохраняются (страницы с подробностями показывают их с пометкой о малой выборке), но исключаются из рейтингов, трендов, сравнения и интеграций.
 
-The daily `ComputeWeaponMetaStats` routine computes the day's snapshots for every dimension, replaces that day's rows, prunes days older than 180 days and clears the read cache. Week and month windows end with the snapshot UTC day; season uses the current (or latest started) season's reporting range.
+Ежедневная рутина `ComputeWeaponMetaStats` вычисляет снимки дня для всех измерений, заменяет строки этого дня, удаляет дни старше 180 дней и очищает кэш чтения. Окна недели и месяца заканчиваются в день снимка по UTC; сезон использует диапазон отчётности текущего (или последнего начавшегося) сезона.
 
-## Pages and integrations
+## Страницы и интеграции
 
-- `/weapon-meta` lists a slice's reliable weapons with sorting, mode/timeframe/format/skill filters in the URL and a pick-rate trend chart of the top three weapons.
-- `/weapon-meta/:weaponId` shows the weapon's stats per mode and skill, pick-rate and win-rate trends, and popular public builds linking to the Build Analyzer.
-- Tournament info pages show the format's top reliable weapons for the tournament's resolved skill bucket.
-- User season pages show how a player's reported weapons line up with the current 4v4 ALL-skill meta.
-- The calendar shows an "Upcoming meta" forecast for the next five tournaments within 30 days, falling back from a tournament's resolved bucket to `ALL`.
+- `/weapon-meta` перечисляет надёжное оружие среза с сортировкой, фильтрами режима/интервала/формата/уровня в URL и графиком тренда частоты выбора для трёх лучших оружий.
+- `/weapon-meta/:weaponId` показывает статистику оружия по режимам и уровням, тренды частоты выбора и побед, а также популярные публичные сборки со ссылками на Build Analyzer.
+- Страницы информации о турнире показывают топовое надёжное оружие формата для определённого навыкового уровня турнира.
+- Страницы сезона пользователя показывают, как отчётное оружие игрока соотносится с текущей метой 4v4 с уровнем `ALL`.
+- Календарь показывает прогноз «Предстоящая мета» для следующих пяти турниров в пределах 30 дней с переходом от определённого уровня турнира к `ALL`.
 
 ## API
 
-Four read endpoints live under the public API layout and accept `mode`, `timeframe`, `format` and `skill` filters: `GET /api/weapon-meta/overview` (adds `sort`), `GET /api/weapon-meta/{weaponId}`, `GET /api/weapon-meta/trends?weaponId=` and `GET /api/weapon-meta/comparison?weapons=` (2–3 distinct weapon ids).
+Четыре эндпоинта чтения находятся в макете публичного API и принимают фильтры `mode`, `timeframe`, `format` и `skill`: `GET /api/weapon-meta/overview` (добавляет `sort`), `GET /api/weapon-meta/{weaponId}`, `GET /api/weapon-meta/trends?weaponId=` и `GET /api/weapon-meta/comparison?weapons=` (2–3 различных id оружия).
 
-## Where to start reading
+## С чего начать чтение
 
-`WeaponMetaRepository.server.ts` aggregates and persists snapshots; `core/WeaponMeta.ts` holds the formulas and snapshot row merge; `core/WeaponMetaSnapshots.server.ts` computes the daily snapshots; `core/WeaponMetaCache.server.ts` wraps cached reads; `core/UpcomingMeta.ts` and `core/ProfileMetaMatch.ts` implement the forecast and season comparison. Pages live in `routes/` and `components/`, with filter state in `weapon-meta-search-params.ts`.
+`WeaponMetaRepository.server.ts` агрегирует и сохраняет снимки; `core/WeaponMeta.ts` содержит формулы и объединение строк снимков; `core/WeaponMetaSnapshots.server.ts` вычисляет ежедневные снимки; `core/WeaponMetaCache.server.ts` оборачивает кэшируемые чтения; `core/UpcomingMeta.ts` и `core/ProfileMetaMatch.ts` реализуют прогноз и сравнение сезона. Страницы находятся в `routes/` и `components/`, а состояние фильтров — в `weapon-meta-search-params.ts`.

@@ -1,13 +1,13 @@
 <center><img src="https://sendou-assets.nyc3.cdn.digitaloceanspaces.com/img/app-icon.png" style="border-radius:100%" width="200" height="200"></center>
 
-<a href="https://sendou.ink" target="_blank" rel="noreferrer">sendou.ink</a> - a Splatoon platform with competitive focus
+<a href="https://sendou.ink" target="_blank" rel="noreferrer">sendou.ink</a> — платформа для Splatoon с фокусом на соревновательную игру
 
-What differentiates sendou.ink from some other gaming platforms (e.g. tournament hosting platforms) is its 100% focus on Splatoon. This allows for more custom tailored experience around the game and the community. The wide range of distinct features make it possible to create seamless integrations between them further enriching the user experience beyond what external integrations would allow.
+Что отличает sendou.ink от некоторых других игровых платформ (например, платформ для проведения турниров), — это 100% сосредоточенность на Splatoon. Это позволяет создать более индивидуальный опыт вокруг игры и сообщества. Широкий набор разнообразных функций позволяет создавать бесшовные интеграции между ними, что ещё больше обогащает пользовательский опыт, чем это возможно при внешних интеграциях.
 
-Another key objective is to bridge the gap between casual and competitive players. For example, features like a gear build simulator can appeal not only to competitive players but also to those who simply want to enhance their gameplay without participating in tournaments. This allows sendou.ink to be useful for a wider audience but also provides a window to the competitive side of things for those that might be interested.
+Ещё одна ключевая цель — сократить разрыв между казуальными и соревновательными игроками. Например, такие функции, как симулятор сборок снаряжения, могут быть интересны не только соревновательным игрокам, но и тем, кто просто хочет улучшить свою игру, не участвуя в турнирах. Это делает sendou.ink полезным для более широкой аудитории, а также открывает окно в соревновательную сторону игры для тех, кому это может быть интересно.
 
 <details>
-<summary>Screenshots</summary>
+<summary>Скриншоты</summary>
 
 <img src="desktop-bracket.png">
 <img src="mobile-analyzer.png">
@@ -15,54 +15,54 @@ Another key objective is to bridge the gap between casual and competitive player
 </details>
 
 <details>
-<summary>Selected features</summary>
+<summary>Избранные функции</summary>
 
-- Full tournament system
-   - Automatic bracket progression
+- Полноценная турнирная система
+   - Автоматическое продвижение по турнирной сетке
    - Single Elimination, Double Elimination, Round Robin, Swiss
-   - Splatoon specific maplists (picked by the organizer or teams)
-   - Counterpicking of different styles
-   - Automatic seeding tool
-   - Ranked tournaments allowing users to climb the leaderboard
-   - View streams of tournament (both participants and the cast)
-- Seasonal ladder system
-   - Join by yourself or with 1-3 of your mates, get a full group and challenge other teams
-   - View streams of ongoing matches
-   - Maplist generation based on given preferences
-   - Private notes
-- Map planner that lets you draw on maps and insert weapons
-- Map list generation tool
-- Win badges from tournaments, management tools for TOs
-- Calendar to find out upcoming events to play in
-- Event result reporting
-- Plus Server for top players "looking for group purposes" voting and suggestion tools.
-- User pages
-- User search
-- "LFG", make a post to find people to play with
-- Scrim scheduler
-- Form teams (featuring uploading profile and banner pictures)
-- Object Damage Calculator (how much does each weapon deal vs. different objects)
-- Build Analyzer (exact stats of your builds)
-- Add and search for videos by weapon, stage, player and more
-- Auth via Discord
-- Light and dark mode
-- Localization
+   - Специфичные для Splatoon списки карт (выбираются организатором или командами)
+   - Контрпик различных стилей
+   - Автоматический инструмент посева
+   - Рейтинговые турниры, позволяющие пользователям подниматься в таблице лидеров
+   - Просмотр трансляций турнира (как участников, так и комментаторов)
+- Система сезонной лестницы
+   - Присоединяйтесь в одиночку или с 1–3 друзьями, получайте полную группу и бросайте вызов другим командам
+   - Просмотр трансляций текущих матчей
+   - Генерация списка карт на основе заданных предпочтений
+   - Личные заметки
+- Планировщик карт, позволяющий рисовать на картах и вставлять оружие
+- Инструмент для генерации списков карт
+- Значки побед на турнирах, инструменты управления для организаторов турниров
+- Календарь, чтобы узнать о предстоящих событиях для участия
+- Отправка результатов событий
+- Plus Server для топовых игроков, инструменты голосования и предложений для «поиска группы».
+- Страницы пользователей
+- Поиск пользователей
+- «LFG» — создайте пост, чтобы найти людей для игры
+- Планировщик скримов
+- Создание команд (с загрузкой аватара и баннера)
+- Калькулятор урона по объектам (сколько урона наносит каждое оружие по разным объектам)
+- Анализатор сборок (точные характеристики ваших сборок)
+- Добавление и поиск видео по оружию, карте, игроку и другим параметрам
+- Аутентификация через Discord
+- Светлая и тёмная темы
+- Локализация
 
 </details>
 
-## Running locally
+## Запуск локально
 
-### Prerequisites
+### Требования
 
 - [Git](https://git-scm.com/)
-- [Node.js v24](https://nodejs.org/en) (see [.nvmrc](./.nvmrc) for the exact version)
+- [Node.js v24](https://nodejs.org/en) (точную версию см. в [.nvmrc](./.nvmrc))
 - [pnpm](https://pnpm.io/installation)
 
-Optionally [nvm](https://github.com/nvm-sh/nvm) can be convenient for managing multiple Node.js installs
+При желании [nvm](https://github.com/nvm-sh/nvm) может быть удобен для управления несколькими установками Node.js
 
-### Commands
+### Команды
 
-First verify you have Node.js and git installed:
+Сначала проверьте, что у вас установлены Node.js и git:
 
 ```bash
 node --version
@@ -70,16 +70,16 @@ git --version
 pnpm --version
 ```
 
-You should see something like:
+Вы должны увидеть примерно следующее:
 
 ```
 v24.18.0
 git version 2.39.5 (Apple Git-154)
 10.33.0
 ```
-(if not then go back to "Prerequisites" and install what is missing)
+(если нет — вернитесь к разделу «Требования» и установите недостающее)
 
-Then there is a sequence of commands you need to run:
+Затем нужно выполнить последовательность команд:
 
 ```bash
 git clone https://github.com/sendou-ink/sendou.ink.git # Clones repository
@@ -88,68 +88,68 @@ pnpm install # Install dependencies
 pnpm dev # Setup the development environment and run the project
 ```
 
-You should then be able to access the application by visiting http://localhost:5173
+После этого вы сможете открыть приложение, перейдя по адресу http://localhost:5173
 
-Use the admin panel at http://localhost:5173/admin to log in (impersonate) as the admin user "Sendou" or as a regular user "N-ZAP" as well as re-seed the database if needed.
+Используйте панель администратора по адресу http://localhost:5173/admin, чтобы войти (представиться) как администратор «Sendou» или как обычный пользователь «N-ZAP», а также при необходимости пересоздать базу данных.
 
-#### Environment variables
+#### Переменные окружения
 
-You don't need a `.env` file to get started. Default values for every environment variable are defined in [`app/config.ts`](./app/config.ts) (client `VITE_*` variables) and [`app/config.server.ts`](./app/config.server.ts) (server variables), and the development defaults are enough to run the app.
+Для начала не нужен файл `.env`. Значения по умолчанию для каждой переменной окружения определены в [`app/config.ts`](./app/config.ts) (клиентские переменные `VITE_*`) и [`app/config.server.ts`](./app/config.server.ts) (серверные переменные), и значений для разработки по умолчанию достаточно для запуска приложения.
 
-To override any of them, create a `.env` file in the project root — see [`.env.example`](./.env.example) for the available variables. Some features (Discord login, image upload, chat) need real values or local services to actually work; without them the app still runs with those features disabled.
+Чтобы переопределить любую из них, создайте файл `.env` в корне проекта — доступные переменные см. в [`.env.example`](./.env.example). Некоторым функциям (вход через Discord, загрузка изображений, чат) нужны реальные значения или локальные сервисы, чтобы действительно работать; без них приложение всё равно запускается с отключёнными этими функциями.
 
-In production these variables are read from the host environment, and the ones marked as required will fail fast at startup with a clear error if they are missing.
+В продакшене эти переменные считываются из окружения хоста, а обязательные при их отсутствии приведут к быстрому завершению запуска с понятной ошибкой.
 
-#### Static assets
+#### Статические ресурсы
 
-Static assets (weapon, gear and stage images, badges, sounds, etc.) are not stored in this repository. They live in [sendou-ink/assets](https://github.com/sendou-ink/assets) and are served from a CDN. The base URL is configurable via the `VITE_STATIC_ASSETS_URL` environment variable, which defaults to the production CDN so the app works out of the box without any local setup.
+Статические ресурсы (изображения оружия, снаряжения и карт, значки, звуки и т. д.) не хранятся в этом репозитории. Они находятся в [sendou-ink/assets](https://github.com/sendou-ink/assets) и отдаются через CDN. Базовый URL настраивается через переменную окружения `VITE_STATIC_ASSETS_URL`, которая по умолчанию указывает на продакшен-CDN, поэтому приложение работает из коробки без локальной настройки.
 
 #### Docker
 
-Optionally, if you want to develop image upload, you can use Docker to spin up [SeaweedFS](https://github.com/seaweedfs/seaweedfs) for image hosting. You will need [Docker](https://www.docker.com/) up and running and then run the following command:
+При желании, если вы хотите разрабатывать загрузку изображений, можно использовать Docker, чтобы поднять [SeaweedFS](https://github.com/seaweedfs/seaweedfs) для хостинга изображений. Вам понадобится запущенный [Docker](https://www.docker.com/), после чего выполните следующую команду:
 
 ```
 docker compose up -d
 ```
 
-It serves an S3 compatible API at http://localhost:9000 and creates the `sendou` bucket on startup. Uploaded photos can be browsed in the SeaweedFS filer UI at http://localhost:8888/buckets/sendou/
+Он предоставляет S3-совместимый API по адресу http://localhost:9000 и при запуске создаёт бакет `sendou`. Загруженные фото можно просматривать в интерфейсе filer SeaweedFS по адресу http://localhost:8888/buckets/sendou/
 
-#### Windows performance tips
+#### Советы по производительности Windows
 
-The dev server does many small file operations which are slower on Windows by default. Two optional tweaks can improve performance:
+Dev-сервер выполняет множество мелких файловых операций, которые по умолчанию на Windows медленнее. Две необязательные настройки могут повысить производительность:
 
-**Windows Defender exclusions**
+**Исключения Windows Defender**
 
-Excluding the project folder and the pnpm store from Windows Defender speeds up installs, dev server startup and first navigations. In a PowerShell ran as administrator:
+Добавление папки проекта и хранилища pnpm в исключения Windows Defender ускоряет установку, запуск dev-сервера и первые переходы. В PowerShell, запущенном от имени администратора:
 
 ```powershell
 Add-MpPreference -ExclusionPath "C:\path\to\sendou.ink"
 Add-MpPreference -ExclusionPath "$(pnpm store path)"
 ```
 
-Be aware that excluded folders are not scanned at all, and compromised npm packages can land in `node_modules`. This should not be much of an issue since pnpm does not allow running dependency lifecycle scripts unless explicitly allowed, and exact dependency versions are being pinned by the lockfile, but it should be kept in mind.  
-Undo at any time with `Remove-MpPreference -ExclusionPath "..."`.
+Имейте в виду, что исключённые папки вообще не сканируются, а скомпрометированные npm-пакеты могут попасть в `node_modules`. Это не должно быть большой проблемой, поскольку pnpm не позволяет запускать lifecycle-скрипты зависимостей без явного разрешения, а точные версии зависимостей фиксируются lockfile, но об этом стоит помнить.  
+Отменить в любой момент с помощью `Remove-MpPreference -ExclusionPath "..."`.
 
 **Dev Drive**
 
-Alternatively, keep the repository on a [Dev Drive](https://learn.microsoft.com/en-us/windows/dev-drive/). On a Dev Drive, Defender scans files asynchronously instead of blocking, so you keep most of the speedup without giving up scanning entirely.
+Как вариант, разместите репозиторий на [Dev Drive](https://learn.microsoft.com/en-us/windows/dev-drive/). На Dev Drive Defender сканирует файлы асинхронно, а не блокируя, поэтому вы сохраняете большую часть ускорения, не отказываясь от сканирования полностью.
 
-## Contributing
+## Участие в разработке
 
-- **Developers**: Read [Contributing](https://docs.sendou.ink/project/contributing/)
-- **Translation**: Read [Translation](https://docs.sendou.ink/dev/translation/)
-- **Article writing**: Read [Articles](https://docs.sendou.ink/guides/articles/)
+- **Разработчикам**: читайте [Contributing](https://docs.sendou.ink/project/contributing/)
+- **Перевод**: читайте [Translation](https://docs.sendou.ink/dev/translation/)
+- **Написание статей**: читайте [Articles](https://docs.sendou.ink/guides/articles/)
 
-For developers reading the [Architecture](https://docs.sendou.ink/dev/architecture/) page is highly recommended to get up to the speed with how the project folder structure works and getting familiar with its concepts.
+Разработчикам настоятельно рекомендуется прочитать страницу [Architecture](https://docs.sendou.ink/dev/architecture/), чтобы быстро вникнуть в то, как устроена структура папок проекта, и ознакомиться с его концепциями.
 
-## Tech stack
+## Технологический стек
 
-- **Language**: TypeScript
-- **Frameworks**: Node.js, React, React Router
-- **Database**: SQLite3 (via Kysely)
-- **Styling**: CSS Modules
-- **Validation**: Valibot
-- **Internationalization**: i18next
-- **Testing**:
+- **Язык**: TypeScript
+- **Фреймворки**: Node.js, React, React Router
+- **База данных**: SQLite3 (через Kysely)
+- **Стилизация**: CSS Modules
+- **Валидация**: Valibot
+- **Интернационализация**: i18next
+- **Тестирование**:
    - End-to-End (E2E): Playwright
-   - Unit/Integration: Vitest
+   - Модульное/интеграционное: Vitest
